@@ -3,7 +3,7 @@ Description=sleepi4-utils postprocess
 DefaultDependencies=no
 After=sleepi4-start.service
 Before=shutdown.target sleepi4-systohc.service
-Conflicts=sleepi4-monitor.service sleepi4-heartbeat.service
+Conflicts=sleepi4-monitor.service sleepi4-heartbeat.service sleepi4-i2c-heartbeat.service
 
 [Service]
 Type=oneshot

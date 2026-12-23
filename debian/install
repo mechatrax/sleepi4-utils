@@ -12,5 +12,6 @@
 ./sleepi4-halt.service /usr/lib/systemd/system/
 ./sleepi4-restart.service /usr/lib/systemd/system/
 ./sleepi4-heartbeat.service /usr/lib/systemd/system/
+./sleepi4-i2c-heartbeat.service /usr/lib/systemd/system/
 ./sleepi4 /etc/default/
 ./sleepi4_util.py /usr/share/sleepi4-utils/

@@ -359,7 +359,8 @@ slee-Pi 4 の設定を行うためのファイルです。
 * HEARTBEAT_PIN  
   ソフトウェアハートビートを出力する GPIO の番号です。  
   JP3 の設定に合わせて 5 または 24 を指定します。  
-  デフォルトは 5 です。
+  デフォルトは 5 です。  
+  sleepi4-i2c-heartbeat.service を使う場合は使用しません。
 
 * HEARTBEAT_TIMEOUT  
   システムの応答がない場合に電源を再投入するまでの時間です。  
@@ -435,7 +436,16 @@ slee-Pi 4 のデバイスを定義した設定ファイルです。
 リアルタイムクロックからシステムへ時刻を同期するサービスです。
 
 ### /usr/lib/systemd/system/sleepi4-heartbeat.service  
-ソフトウェアハートビートを実行するサービスです。
+GPIO でソフトウェアハートビートを実行するサービスです。  
+HEARTBEAT_PIN の GPIO を使います。  
+デフォルトで有効です。  
+sleepi4-i2c-heartbeat.service とは同時に動作しません。
+
+### /usr/lib/systemd/system/sleepi4-i2c-heartbeat.service  
+I2C でソフトウェアハートビートを実行するサービスです。  
+GPIO を使いません。  
+デフォルトでは無効です。  
+sleepi4-heartbeat.service とは同時に動作しません。
 
 ### /usr/lib/systemd/system/sleepi4-restart.service  
 slee-Pi 4 の再起動設定を行うサービスです。

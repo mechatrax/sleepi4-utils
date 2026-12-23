@@ -1,0 +1,17 @@
+[Unit]
+Description=sleepi4 software heartbeat over I2C
+DefaultDependencies=no
+BindsTo=dev-i2c\x2d1.device
+After=sysinit.target dev-i2c\x2d1.device
+Conflicts=sleepi4-heartbeat.service
+ConditionPathExists=/etc/default/sleepi4
+
+[Service]
+Type=simple
+Nice=19
+OOMScoreAdjust=1000
+EnvironmentFile=/etc/default/sleepi4
+ExecStart=/bin/sh -c 'while true; do for pair in 0xAA:0.1 0x55:0.1 0xAA:0.1 0x55:0.7; do /usr/sbin/i2cset -y 1 $I2C_ADDRESS 0x1D ${pair%%:*}; sleep ${pair#*:}; done; done'
+
+[Install]
+WantedBy=sysinit.target

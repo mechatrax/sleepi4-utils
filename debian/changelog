@@ -1,3 +1,10 @@
+sleepi4-utils (1.1.0) trixie; urgency=medium
+
+  * Add sleepi4-i2c-heartbeat.service
+  * Modify sleepi4-heartbeat.service
+
+ -- Yuta Kiyonaga <kiyonaga@mechatrax.com>  Fri, 18 Dec 2026 14:34:20 +0900
+
 sleepi4-utils (1.0.0) trixie; urgency=medium
 
   * Initial release

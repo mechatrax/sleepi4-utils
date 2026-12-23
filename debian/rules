@@ -8,4 +8,5 @@
 	dh $@ --with bash-completion
 
 override_dh_installsystemd:
-	dh_installsystemd --no-start
+	dh_installsystemd --no-start --no-enable sleepi4-i2c-heartbeat.service
+	dh_installsystemd --no-start -Xsleepi4-i2c-heartbeat.service
